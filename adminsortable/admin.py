@@ -5,7 +5,7 @@ from django import VERSION
 from django.conf import settings
 
 try:
-    from django.conf.urls import url
+    from django.urls import re_path as url
 except ImportError:
     # Django < 1.4
     from django.conf.urls.defaults import url
@@ -268,7 +268,7 @@ class SortableAdmin(SortableAdminBase, ModelAdmin):
         """
         response = {'objects_sorted': False}
 
-        if request.is_ajax() and request.method == 'POST':
+        if request.headers.get("x-requested-with") == "XMLHttpRequest" and request.method == 'POST':
             try:
                 indexes = list(map(str,
                     request.POST.get('indexes', []).split(',')))
